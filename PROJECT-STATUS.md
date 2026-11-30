@@ -1,8 +1,12 @@
 # PROJECT STATUS — Dra. Carla Christoph (Ipanema Elegance Dental)
 
-**Última atualização:** 18 de Fevereiro de 2026 (Pilar 7 COMPLETO — Design & UX Audit)
-**Status Geral:** 🚀 SPRINT 7 COMPLETO — Pilar 7 completo — Pilar 9 pendente
-**Fase Atual:** Implementação (Sprints 3-7 COMPLETOS)
+**Última atualização:** 19 de Junho de 2026 (Pipeline de Blog automático operacional)
+**Status Geral:** 🚀 SPRINT 7 COMPLETO — Pilar 9 pendente — Blog rodando via pipeline automatizado
+**Fase Atual:** Operação contínua do blog (pipeline) + backlog de redesign/LP
+
+> **Local canônico do projeto (Jun/2026):** `C:\IA\Projetos\Site Carla` (este repo).
+> O pipeline de blog vive na subpasta `Blog/` (gitignored) — é um junction para a skill
+> `blog-carla-pipeline`. Ver seção "🤖 PIPELINE DE BLOG" abaixo.
 
 ---
 
@@ -171,6 +175,31 @@ Para acompanhamento detalhado pilar por pilar: **[STATUS-REVISAO-2026.md](docs/S
   - Sprint 8 scope definido (10 acoes priorizadas)
 - [ ] Pilar 9: Landing Pages — Discovery pendente
 - [ ] Fase 6 Trust Signals — Aguardando 50+ reviews Google (atual: 23)
+
+---
+
+## 🤖 PIPELINE DE BLOG (blog-carla-pipeline) — Mai–Jun/2026
+
+**Onde vive:** subpasta `Blog/` deste repo (`C:\IA\Projetos\Site Carla\Blog`), **gitignored**. É um *junction* do Windows que aponta para `C:\Users\Administrador\.claude\skills\blog-carla-pipeline` — ou seja, **a mesma pasta** roda como skill `/blog-carla-pipeline` E fica visível aqui no projeto. Uma cópia física só.
+**O que faz:** gera post a partir de `Blog/data/keywords.csv` → Perplexity + SERP research → outline → writer (voz da Dra. Carla) → compliance (regex + LLM) → imagens Nano Banana → upload Contentful como **DRAFT** → notifica Sofia. Dra. Carla revisa e publica.
+
+### Estado (19 Jun 2026)
+- ~84 posts no Contentful; pipeline `new-post` e `retro-fix` operacionais.
+- **Imagens:** **gpt-image-2.6-flare** desde 23/11/2026, fallback gemini-3.1-flash-lite-image (até então Nano Banana) — estilo modelo anatômico 3D **sem pessoas** (imagens com pessoas "tinham cara de IA").
+- **Internal links:** pre-filter por índice do site (`Blog/scripts/build-site-index.cjs`) + validação de evidence + retry → taxa subiu de ~1/4 para 3-4/4. Recusa inserir links inexistentes.
+- **Retro-fix:** retry ancorado na frase real do doc → corrige preço/banidas/título/AI-Search sem travar; cobre body + meta + excerpt + título.
+- **Fila de temas** (`Blog/data/keywords.csv`) repriorizada com estudo **Answer the Public** — novos P1: reabilitação oral, sinais que preciso de implante, como funciona implante.
+
+### Posts trabalhados nesta retomada (Jun/2026)
+- Novos: all-on-4 implantes, durabilidade do implante, lente de contato (duração), reabilitação oral.
+- Retro-fix: restauração resinas, facetas resina vs porcelana, traumas dentários, design digital do sorriso.
+
+### Pendências do pipeline
+- `SOFIA_WEBHOOK_URL` ausente no `Blog/.env` → notificação WhatsApp à Dra. Carla **não dispara** (avisar manual por ora).
+- Google Sheets API (V2) — temas ainda em CSV local.
+- Routines agendadas no Claude Cloud (via `/schedule`) — ainda manual.
+
+> ⚠️ `Blog/.env` tem chaves de API (Contentful, Anthropic, Gemini, Perplexity, OpenAI). `Blog/` está no `.gitignore` deste repo — **nunca** commitar.
 
 ---
 

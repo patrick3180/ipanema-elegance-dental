@@ -36,6 +36,7 @@ Thumbs.db
 .claude/
 .agent/
 .agents/
+.worktrees/
 
 # Firecrawl
 .firecrawl/
@@ -71,3 +72,9 @@ astro/public/*.txt
 astro/public/*.js
 astro/public/*.json
 astro/public/*.xml
+
+# Locais / gerados (sincronizador de repos, 30/11/2026)
+tmp/
+output/
+.codex/
+astro/.astro/

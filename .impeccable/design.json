@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-09-08T00:00:00-03:00",
+  "title": "Design system da Dra Carla Christoph",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Ameixa"
+      },
+      "gold": {
+        "role": "secondary",
+        "displayName": "Dourado"
+      },
+      "linen": {
+        "role": "neutral",
+        "displayName": "Bege da home e serviços"
+      }
+    },
+    "shadows": [
+      {
+        "name": "soft-current",
+        "value": "0 4px 20px rgba(0,0,0,0.08)",
+        "purpose": "Inventário atual de cartões; uso futuro seletivo."
+      },
+      {
+        "name": "elegant-current",
+        "value": "0 10px 40px -10px rgba(56,31,71,0.2)",
+        "purpose": "Sombra atual em serviços."
+      }
+    ],
+    "motion": [
+      {
+        "name": "button-current",
+        "value": "350ms cubic-bezier(0.2,0.7,0.2,1)",
+        "purpose": "Tempo observado dos botões da home."
+      },
+      {
+        "name": "navigation-current",
+        "value": "500ms cubic-bezier(0.2,0.7,0.2,1)",
+        "purpose": "Sublinhado atual do menu."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "tablet",
+        "value": "768px"
+      },
+      {
+        "name": "desktop",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botão ameixa atual",
+      "kind": "button",
+      "refersTo": "button-purple-current",
+      "description": "Recorte visual do botão da home; sem handler de conversão.",
+      "html": "<button class=\"ds-purple\" type=\"button\">Agendar minha consulta</button>",
+      "css": ".ds-purple{font:500 14px Montserrat,system-ui,sans-serif;background:#381f47;color:#fff;border:0;border-radius:6px;padding:20px 24px;box-shadow:0 10px 24px rgba(56,31,71,.18),inset 0 1px 0 rgba(255,255,255,.14),inset 0 -2px 0 rgba(0,0,0,.25);transition:transform .35s cubic-bezier(.2,.7,.2,1)}.ds-purple:hover{transform:translateY(-2px)}.ds-purple:active{transform:translateY(1px) scale(.99)}.ds-purple:focus-visible{outline:2px solid #381f47;outline-offset:3px}@media(prefers-reduced-motion:reduce){.ds-purple{transition:none}}"
+    },
+    {
+      "name": "Botão dourado atual",
+      "kind": "button",
+      "refersTo": "button-gold-current",
+      "description": "Inventário com limitação de contraste branco/dourado documentada. Não é variante aprovada para novos usos.",
+      "html": "<button class=\"ds-gold\" type=\"button\">Agendar minha consulta</button>",
+      "css": ".ds-gold{font:500 16px Montserrat,system-ui,sans-serif;background:#b3955f;color:#fff;border:0;border-radius:6px;padding:24px 32px;transition:transform .35s cubic-bezier(.2,.7,.2,1);box-shadow:0 10px 24px rgba(56,31,71,.16),inset 0 1px 0 rgba(255,255,255,.28),inset 0 -2px 0 rgba(56,31,71,.18)}.ds-gold:hover{transform:translateY(-2px)}.ds-gold:active{transform:translateY(1px) scale(.99)}.ds-gold:focus-visible{outline:2px solid #381f47;outline-offset:3px}@media(prefers-reduced-motion:reduce){.ds-gold{transition:none}}"
+    },
+    {
+      "name": "Cartão diferencial atual",
+      "kind": "card",
+      "refersTo": "differential-card-current",
+      "description": "Geometria do cartão atual; candidato a substituição por conteúdo aberto. Ícone e animação de entrada omitidos nesta amostra.",
+      "html": "<article class=\"ds-card\"><h3>Mínimo de 1h por consulta</h3><p>Tempo para ouvir, examinar e planejar cada caso.</p></article>",
+      "css": ".ds-card{background:#fff;border-radius:16px;padding:32px;color:#381f47;box-shadow:0 4px 20px rgba(0,0,0,.08);transition:transform .5s}.ds-card h3{font:600 18px \"Playfair Display\",Georgia,serif;margin:0 0 12px}.ds-card p{font:14px/1.625 Montserrat,system-ui,sans-serif;color:#525252;margin:0}.ds-card:hover{transform:translateY(-4px)}@media(prefers-reduced-motion:reduce){.ds-card{transition:none}}"
+    },
+    {
+      "name": "Campo de contato observado",
+      "kind": "input",
+      "description": "Existe na home, em divergência com a decisão histórica. Documentação não recomenda criar novos formulários.",
+      "html": "<label class=\"ds-field\">Nome<input type=\"text\" placeholder=\"Seu nome completo\"></label>",
+      "css": ".ds-field{display:block;font:500 14px Montserrat,system-ui,sans-serif;color:#381f47}.ds-field input{display:block;width:100%;box-sizing:border-box;height:40px;border-radius:6px;border:1px solid rgba(82,82,82,.3);background:#cfcbb4;padding:8px 12px;font:14px Montserrat,system-ui,sans-serif;color:#381f47}.ds-field input::placeholder{color:#666}.ds-field input:focus-visible{outline:2px solid hsl(43 33% 54%);outline-offset:2px}"
+    },
+    {
+      "name": "Link de navegação atual",
+      "kind": "nav",
+      "description": "Sublinhado de navegação observado; mantém foco nativo do navegador. Amostra sem destino real.",
+      "html": "<a class=\"ds-nav\" href=\"#preview\">Tratamentos</a>",
+      "css": ".ds-nav{font:500 14px Montserrat,system-ui,sans-serif;color:rgba(56,31,71,.8);text-decoration:none;padding-bottom:2px;background:linear-gradient(#b3955f,#b3955f) no-repeat 0 100%/0 2px;transition:color .3s,background-size .5s cubic-bezier(.2,.7,.2,1)}.ds-nav:hover{color:#b3955f;background-size:100% 2px}.ds-nav:focus-visible{outline:auto}@media(prefers-reduced-motion:reduce){.ds-nav{transition:none}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Luxo silencioso",
+    "overview": "Uma profissional experiente, presente e acessível, com tempo para ouvir, explicar e planejar. A imagem do consultório deve transmitir esse cuidado por pessoas, espaço, linguagem e legibilidade.",
+    "keyCharacteristics": [
+      "Retratos verdadeiros da Dra.",
+      "Paleta ameixa e bege",
+      "Playfair Display com Montserrat",
+      "Conteúdo específico"
+    ],
+    "rules": [],
+    "dos": [
+      "Manter identidade, autenticidade e regras do brain.",
+      "Escolher o formato da seção conforme a informação.",
+      "Priorizar leitura, contraste e navegação no celular.",
+      "Usar fotos reais para mostrar pessoa, ambiente e cuidado.",
+      "Documentar exceções de LP, serviços e home antes de unificar CSS.",
+      "Tratar as recomendações deste documento como propostas até aprovação."
+    ],
+    "donts": [
+      "Repetir etiqueta, título centralizado, traço dourado e cartões em toda seção.",
+      "Multiplicar sombras, brilhos e selos sem função informativa.",
+      "Usar dentes renderizados como imagem principal de todos os tratamentos na home.",
+      "Esconder conteúdo necessário no hover ou atrás de uma sequência de entrada.",
+      "Copiar combinações de cor do inventário sem validar contraste.",
+      "Trocar fontes ou paleta somente por serem comuns em sites feitos com IA.",
+      "Confundir o inventário documentado com código já padronizado ou redesign aprovado."
+    ]
+  }
+}

@@ -163,25 +163,37 @@ Estrutura padrão para service pages completas (Lentes, Prótese, Clareamento, I
 
 ## 6. Blog
 
-### Pipeline Atual
+> ⚖️ **A governança operacional do blog vive em um lugar só:**
+> `~/.claude/skills/blog-carla-pipeline/GUIDANCE-BLOG.md` (comando único — hierarquia de
+> diretrizes, arquétipos, regras de links/CTA, fluxo de aprovação e deploy da VPS).
+> Este §6 dá o resumo; em divergência, vale o GUIDANCE. (Unificação de 11/08/2026.)
+
+### Pipeline Atual (desde 21/07/2026)
 
 ```
-Perplexity (pesquisa/draft) → Revisão Dra. Carla → Contentful (publicação) → Site
+Skill blog-carla-pipeline (VPS, cron) → DRAFT no Contentful → aprovação na MESA → publish sweep → rebuild Vercel
 ```
 
-Existe pipeline N8N automatizado que auxilia na produção.
+O fluxo antigo (n8n "Blog Carla V1.3" com revisão manual direto no Contentful) foi
+substituído — a Mesa é a única porta de publicação.
 
 ### Formato Preferido
 
-- **Q&A style** quando possível — melhor para AI Search e featured snippets
+- **4 arquétipos editoriais** definem registro, extensão e imagens
+  (`PLANO-VOZ-POR-ARQUETIPO.md` + gate na skill) — não há mais fórmula única
+- **Q&A style** quando o arquétipo pede — melhor para AI Search e featured snippets
 - Tom educativo, acessível mas preciso
-- Sem CTAs espalhafatosos no corpo
-- Links internos naturais para service pages relevantes
-- Cada post deve ter relação clara com um ou mais serviços
+- Sem CTAs espalhafatosos no corpo; **agendamento nunca vira link** — convite é papel do
+  CTA de fim de post e do flutuante (wa.me direto, medido via GTM)
+- Links internos naturais para service pages relevantes (3–5, piso de 2 de tratamento)
+- Cada post deve ter relação clara com um ou mais serviços — e post sem serviço da casa
+  não força link
 
 ### Limitação Técnica
 
-Blog posts individuais não têm HTML estático gerado em build time. Meta tags dependem de React Helmet (client-side), o que pode prejudicar crawlers que não executam JavaScript.
+~~Blog posts individuais não têm HTML estático~~ **Resolvido em 03/07/2026** (cutover
+Astro): posts saem 100% estáticos no build. Publicar no Contentful sozinho não muda o ar —
+sempre precisa do rebuild (o publish sweep dispara o Deploy Hook).
 
 ---
 
