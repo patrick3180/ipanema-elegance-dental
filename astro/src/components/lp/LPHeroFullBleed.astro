@@ -34,8 +34,17 @@ interface Props {
   layout?: 'foto' | 'acao';
   /** Onda 4: idioma dos textos fixos (badge de reviews). 'en' para as LPs EN. */
   lang?: 'pt-BR' | 'en';
+  /**
+   * Teste do cluster 1 (30/11/2026), SÓ NO CELULAR e só na Consulta inicial:
+   * foto mais baixa (o botão sobe na primeira tela), sem a linha de rótulos
+   * `trustBadges` (a LPStatsBar logo abaixo repete os mesmos números) e só as
+   * 3 primeiras etiquetas. Computador não muda. Medir contra 10,5% de clique
+   * no WhatsApp em visita paga de celular antes de estender a outras LPs.
+   */
+  mobileCompact?: boolean;
 }
 const {
+  mobileCompact = false,
   layout = 'foto',
   lang = 'pt-BR',
   eyebrow,
@@ -69,7 +78,7 @@ const t = {
 };
 ---
 
-<section class:list={['lpfb-hero', layout === 'acao' && 'lpfb-acao', !photo && 'lpfb-nophoto']}>
+<section class:list={['lpfb-hero', layout === 'acao' && 'lpfb-acao', !photo && 'lpfb-nophoto', mobileCompact && 'lpfb-compact']}>
   {photo && (
     <picture class="lpfb-photo">
       <source media="(max-width: 767px)" type="image/avif" srcset={`${P}/${photo.mobileBase}-480.avif 480w, ${P}/${photo.mobileBase}-768.avif 768w`} sizes="100vw" />
@@ -89,7 +98,7 @@ const t = {
         <h1 class="lpfb-h1">{headline}</h1>
         <p class="lpfb-sub">{subheadline}</p>
 
-        <div class="lpfb-cta-row">
+        <div class:list={['lpfb-cta-row', ctaText.length > 22 && 'lpfb-cta-row--empilha']}>
           <a class="lpfb-cta js-wa-cta" data-label={waLabel} href={whatsappHref} target="_blank" rel="noopener">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
             <span class="lpfb-cta-labels">
@@ -156,6 +165,14 @@ const t = {
   .lpfb-acao .lpfb-photo img { height: 28vh; min-height: 200px; max-height: 300px; }
   .lpfb-acao .lpfb-text { order: 1; padding-top: 1.75rem; }
 
+  /* Compacto no celular (teste na Consulta inicial — ver prop mobileCompact) */
+  @media (max-width: 767px) {
+    .lpfb-compact .lpfb-photo img { height: 30vh; min-height: 200px; max-height: 280px; }
+    .lpfb-compact .lpfb-text { padding-top: 1.25rem; }
+    .lpfb-compact .lpfb-trust { display: none; }
+    .lpfb-compact .lpfb-badge:nth-child(n+4) { display: none; }
+  }
+
   /* Sem foto: hero compacto de texto (a foto do profissional vive no DoctorBio) */
   .lpfb-nophoto .lpfb-text { padding-top: 2rem; }
 
@@ -180,5 +197,12 @@ const t = {
     .lpfb-sub { font-size: 1.05rem; }
     .lpfb-cta-row { flex-direction: row; align-items: center; gap: 1.25rem; }
     .lpfb-cta { width: auto; }
+    .lpfb-proof { flex-shrink: 0; white-space: nowrap; }
+    /* Botão de texto longo: o selo do Google era espremido em duas linhas ao
+       lado dele. Aqui ele vai SEMPRE para a linha de baixo. Decidido pelo
+       tamanho do texto (classe posta no servidor) e não por flex-wrap: com
+       flex-wrap o selo só descia depois que a fonte carregava, e o bloco —
+       centralizado na altura — saltava (CLS 0,15 medido em Dor de dente). */
+    .lpfb-cta-row--empilha { flex-direction: column; align-items: flex-start; gap: .75rem; }
   }
 </style>

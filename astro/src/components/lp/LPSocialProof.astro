@@ -44,20 +44,9 @@ const getStatIconPath = (label: string) => {
         <h2>{title}</h2>
       </div>
 
-      {stats && (
-        <div class="lp-social-stats">
-          {stats.map((stat) => (
-            <div class="lp-social-stat">
-              <div class="lp-social-stat-icon">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#B3955F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={getStatIconPath(stat.label)} />
-              </div>
-              <div class="lp-social-stat-number">{stat.number}</div>
-              <div class="lp-social-stat-label">{stat.label}</div>
-            </div>
-          ))}
-        </div>
-      )}
-
+      {/* Depoimentos ANTES dos números (cluster 1, 30/11/2026): o título promete
+          relatos e a seção abria com quatro cartões de números — no celular eram
+          quase duas telas antes do primeiro depoimento. */}
       <div class="lp-social-testimonials">
         {testimonials.map((testimonial) => (
           <div class="lp-social-card">
@@ -75,6 +64,22 @@ const getStatIconPath = (label: string) => {
           </div>
         ))}
       </div>
+
+      {stats && (
+        <div class="lp-social-stats">
+          {stats.map((stat) => (
+            <div class="lp-social-stat">
+              <div class="lp-social-stat-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#B3955F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={getStatIconPath(stat.label)} />
+              </div>
+              {/* "Número" que na verdade é palavra (ex.: "Implantodontia") recebe
+                  corpo menor: no tamanho de número ela não cabe no cartão. */}
+              <div class:list={['lp-social-stat-number', stat.number.length > 8 && 'lp-social-stat-number--palavra']}>{stat.number}</div>
+              <div class="lp-social-stat-label">{stat.label}</div>
+            </div>
+          ))}
+        </div>
+      )}
     </div>
   </div>
 </section>
@@ -98,19 +103,26 @@ const getStatIconPath = (label: string) => {
   }
   .lp-social-stats {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1.5rem;
-    margin-bottom: 4rem;
+    /* minmax(0, 1fr) e não 1fr: com 1fr a coluna cresce até caber a maior
+       palavra, e "Implantodontia" alargava a grade além da tela — a LP de
+       Implantes inteira ganhava rolagem lateral no celular (30/11/2026). */
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 3rem;
   }
   @media (min-width: 768px) {
-    .lp-social-stats { grid-template-columns: repeat(4, 1fr); }
+    .lp-social-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; margin-top: 4rem; }
   }
   .lp-social-stat {
     text-align: center;
     background: #f9fafb;
     border-radius: 0.5rem;
-    padding: 1.5rem;
+    padding: 1.25rem 0.75rem;
+    min-width: 0;
     transition: box-shadow 0.3s;
+  }
+  @media (min-width: 768px) {
+    .lp-social-stat { padding: 1.5rem; }
   }
   .lp-social-stat:hover {
     box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
@@ -124,6 +136,16 @@ const getStatIconPath = (label: string) => {
   }
   @media (min-width: 768px) {
     .lp-social-stat-number { font-size: 1.875rem; }
+  }
+  /* Palavra no lugar de número: corpo menor, mesma altura de linha do número
+     (para os cartões da fileira continuarem alinhados) e quebra de segurança. */
+  .lp-social-stat-number--palavra {
+    font-size: 0.9375rem;
+    line-height: 2.25rem;
+    overflow-wrap: anywhere;
+  }
+  @media (min-width: 768px) {
+    .lp-social-stat-number--palavra { font-size: 1.25rem; line-height: 2.8125rem; }
   }
   .lp-social-stat-label { font-size: 0.875rem; color: #333; }
   @media (min-width: 768px) {
