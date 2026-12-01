@@ -23,6 +23,16 @@
       "statusCode": 301
     },
     {
+      "source": "/lp/especialista-protese-ipanema-v1",
+      "destination": "/lp/especialista-protese-ipanema",
+      "statusCode": 301
+    },
+    {
+      "source": "/lp/lentes-profissional-ipanema",
+      "destination": "/lp/lentes-porcelana-ipanema",
+      "statusCode": 301
+    },
+    {
       "source": "/about",
       "destination": "/sobre",
       "statusCode": 301

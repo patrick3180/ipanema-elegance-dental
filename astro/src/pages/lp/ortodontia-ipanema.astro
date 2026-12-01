@@ -39,6 +39,15 @@ const schemas = [
     speciality: ['Ortodontia', 'Invisalign', 'Aparelho Ortodôntico'],
     image: '/lovable-uploads/DrBruno_site.webp',
   }),
+  JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: config.faq.questions.map((q) => ({
+      '@type': 'Question',
+      name: q.question,
+      acceptedAnswer: { '@type': 'Answer', text: q.answer },
+    })),
+  }),
 ];
 ---
 
