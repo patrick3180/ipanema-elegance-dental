@@ -13,7 +13,7 @@
  *  7. Depoimentos carousel (TestimonialsCarousel.tsx)
  *  8. Blog preview (BlogPreview.tsx — posts reais do Contentful em build-time)
  *  9. CTA Final (FinalCTA.tsx)
- * 10. Contato (ContactSection.tsx — form → /api/contact)
+ * 10. Contato (informações + mapa; o formulário foi removido em 01/12/2026)
  *
  * Preload da hero: 2 <link rel="preload"> AVIF com media query (mobile/desktop),
  * copiados de scripts/generate-static-meta.cjs (bloco Sprint 5 da home), injetados
@@ -24,8 +24,7 @@
  * antes eram 2 blocos Dentist soltos, herança do SPA React).
  *
  * Tracking: CTAs WhatsApp usam APENAS class js-wa-cta + data-label (handler
- * global do Base.astro). Form de contato replica o fluxo do React
- * (dataLayer + POST /api/contact + gtag conversion + beacon /api/send-gclid).
+ * global do Base.astro).
  */
 import { GOOGLE_AGGREGATE_RATING, GOOGLE_PROFILE_URL, GOOGLE_REVIEWS_URL } from '../lib/googleBusiness';
 import { CLINIC_ADDRESS, CLINIC_GEO, CLINIC_ID, CLINIC_NAME, CLINIC_SAME_AS, PERSON } from '../lib/clinicIdentity';
@@ -808,35 +807,6 @@ const schemas = [JSON.stringify(structuredData)];
         </div>
 
         <div class="contact-grid">
-          <!-- Form -->
-          <div>
-            <div class="contact-card">
-              <form id="contact-form" class="contact-form" novalidate>
-                <div class="cf-row2">
-                  <div>
-                    <label for="contact-name">Nome</label>
-                    <input id="contact-name" name="name" type="text" placeholder="Seu nome completo" required />
-                  </div>
-                  <div>
-                    <label for="contact-phone">Telefone</label>
-                    <input id="contact-phone" name="phone" type="tel" placeholder="(21) 99999-9999" required />
-                  </div>
-                </div>
-                <div>
-                  <label for="contact-email">E-mail</label>
-                  <input id="contact-email" name="email" type="email" placeholder="seu@email.com" required />
-                </div>
-                <div>
-                  <label for="contact-message">Mensagem</label>
-                  <textarea id="contact-message" name="message" placeholder="Como podemos ajudar?" required></textarea>
-                </div>
-                <div>
-                  <button type="submit" class="cf-submit" id="cf-submit">Enviar Mensagem</button>
-                </div>
-              </form>
-            </div>
-          </div>
-
           <!-- Info + mapa -->
           <div class="contact-info">
             <div>
@@ -903,8 +873,6 @@ const schemas = [JSON.stringify(structuredData)];
       </div>
     </section>
 
-    <!-- Toasts do form de contato -->
-    <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
   </main>
 </SiteLayout>
 
@@ -1640,68 +1608,14 @@ const schemas = [JSON.stringify(structuredData)];
   .contact-particular { color: var(--gray); font-size: 0.875rem; margin-bottom: 1.5rem; }
   .contact-grid { display: grid; grid-template-columns: 1fr; gap: 3rem; }
   @media (min-width: 768px) { .contact-grid { grid-template-columns: repeat(2, 1fr); } }
-  .contact-card {
-    background: #fff;
-    border-radius: 0.5rem;
-    box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05); /* shadow-sm */
-    padding: 1.5rem;
-  }
-  .contact-form > div + div { margin-top: 1rem; }
-  /* No computador o mapa sai da coluna da direita e ocupa a largura toda embaixo: as duas colunas
-     (formulário | informações) ficam com altura parecida e some o vão que sobrava sob o formulário. */
+  /* Sem formulário (removido em 01/12/2026: nunca enviou, a chave do serviço era um marcador):
+     informações à esquerda e mapa à direita no computador; empilhados no celular. */
   @media (min-width: 768px) {
-    .contact-grid { align-items: start; row-gap: 2.5rem; }
+    .contact-grid { align-items: stretch; }
     .contact-info { display: contents; }
-    .contact-grid .contact-info > div + div { grid-column: 1 / -1; margin-top: 0; }
-    .contact-grid .ci-map { aspect-ratio: auto; height: 340px; }
+    .contact-grid .contact-info > div + div { margin-top: 0; }
+    .contact-grid .ci-map { aspect-ratio: auto; min-height: 300px; }
   }
-  .cf-row2 { display: grid; grid-template-columns: 1fr; gap: 1rem; }
-  @media (min-width: 768px) { .cf-row2 { grid-template-columns: repeat(2, 1fr); } }
-  .contact-form label {
-    display: block;
-    margin-bottom: 0.375rem;
-    font-size: 0.875rem;
-    font-weight: 500;
-    color: var(--purple);
-    line-height: 1;
-  }
-  .contact-form input,
-  .contact-form textarea {
-    display: block;
-    width: 100%;
-    border-radius: 0.375rem;
-    border: 1px solid rgba(82, 82, 82, 0.3);
-    background: var(--beige);
-    padding: 0.5rem 0.75rem;
-    font-size: 0.875rem;
-    font-family: inherit;
-    color: var(--purple);
-  }
-  .contact-form input { height: 2.5rem; }
-  .contact-form textarea { min-height: 120px; resize: vertical; }
-  .contact-form input::placeholder,
-  .contact-form textarea::placeholder { color: hsl(0 0% 40%); }
-  .contact-form input:focus-visible,
-  .contact-form textarea:focus-visible { outline: 2px solid hsl(43 33% 54%); outline-offset: 2px; }
-  .cf-submit {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    height: 2.5rem;
-    padding: 0.5rem 1rem;
-    background: var(--purple);
-    color: #fff;
-    border: none;
-    border-radius: 0.375rem;
-    font-family: inherit;
-    font-size: 0.875rem;
-    font-weight: 500;
-    cursor: pointer;
-    transition: background 0.2s;
-  }
-  .cf-submit:hover { background: rgba(56, 31, 71, 0.9); }
-  .cf-submit:disabled { opacity: 0.5; pointer-events: none; }
   .contact-info > div + div { margin-top: 2rem; }
   .contact-info h3 {
     font-family: 'Playfair Display', Georgia, serif;
@@ -1727,29 +1641,6 @@ const schemas = [JSON.stringify(structuredData)];
       transform 600ms cubic-bezier(0.25, 0.46, 0.45, 0.94) var(--sr-delay, 0ms);
   }
   :global(html.js) .sr.sr-in { opacity: 1; transform: translateY(0); }
-
-  /* ═══════════════ Toasts do form ═══════════════ */
-  .toast-region {
-    position: fixed;
-    bottom: 1rem;
-    right: 1rem;
-    z-index: 100;
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    max-width: 22rem;
-  }
-  .toast-region :global(.toast) {
-    background: #fff;
-    border: 1px solid rgba(56, 31, 71, 0.15);
-    border-radius: 0.5rem;
-    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
-    padding: 0.9rem 1.1rem;
-    font-size: 0.875rem;
-    color: var(--purple);
-  }
-  .toast-region :global(.toast.destructive) { background: #dc2626; border-color: #dc2626; color: #fff; }
-  .toast-region :global(.toast b) { display: block; margin-bottom: 0.15rem; }
 
   /* Respeitar preferência do usuário por redução de movimento (paridade com index.css) */
   @media (prefers-reduced-motion: reduce) {
@@ -1875,109 +1766,4 @@ const schemas = [JSON.stringify(structuredData)];
     startAuto();
   })();
 
-  // 5) Form de contato (porte do ContactSection.tsx: validação, dataLayer,
-  //    beacon GCLID, POST /api/contact, gtag conversion no sucesso, toasts)
-  (() => {
-    const form = document.getElementById('contact-form') as HTMLFormElement | null;
-    const submitBtn = document.getElementById('cf-submit') as HTMLButtonElement | null;
-    const region = document.getElementById('toast-region');
-    if (!form || !submitBtn || !region) return;
-
-    function showToast(title: string, description: string, destructive = false) {
-      const t = document.createElement('div');
-      t.className = 'toast' + (destructive ? ' destructive' : '');
-      t.setAttribute('role', 'status');
-      const b = document.createElement('b');
-      b.textContent = title;
-      const p = document.createElement('span');
-      p.textContent = description;
-      t.appendChild(b);
-      t.appendChild(p);
-      region!.appendChild(t);
-      setTimeout(() => t.remove(), 5000);
-    }
-
-    // Mesmo payload do sendGCLIDToWebhook (proxy /api/send-gclid) usado pelo handler global
-    function sendGclidWebhook(label: string) {
-      try {
-        const gclid = localStorage.getItem('gclid');
-        const gbraid = localStorage.getItem('gbraid');
-        const wbraid = localStorage.getItem('wbraid');
-        if (!gclid && !gbraid && !wbraid) return;
-        // timestamp SEMPRE em ISO (epoch millis quebra o timestamptz na edge fn)
-        let ts = localStorage.getItem('gclid_timestamp');
-        if (ts && /^\d{10,17}$/.test(ts)) ts = new Date(Number(ts)).toISOString();
-        const payload = JSON.stringify({
-          gclid,
-          gbraid,
-          wbraid,
-          timestamp: ts || new Date().toISOString(),
-          page: localStorage.getItem('gclid_landing_url') || window.location.pathname,
-          label,
-        });
-        if (navigator.sendBeacon) {
-          navigator.sendBeacon('/api/send-gclid', new Blob([payload], { type: 'application/json' }));
-        } else {
-          fetch('/api/send-gclid', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: payload,
-            keepalive: true,
-          });
-        }
-      } catch (e) { /* noop */ }
-    }
-
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const name = (document.getElementById('contact-name') as HTMLInputElement).value.trim();
-      const phone = (document.getElementById('contact-phone') as HTMLInputElement).value.trim();
-      const email = (document.getElementById('contact-email') as HTMLInputElement).value.trim();
-      const message = (document.getElementById('contact-message') as HTMLTextAreaElement).value.trim();
-
-      if (!name || !phone || !email || !message) {
-        showToast('Campos obrigatórios', 'Por favor, preencha todos os campos antes de enviar.', true);
-        return;
-      }
-
-      submitBtn.disabled = true;
-      submitBtn.textContent = 'Enviando...';
-
-      (window as any).dataLayer = (window as any).dataLayer || [];
-      (window as any).dataLayer.push({
-        event: 'contact_form_submit',
-        event_category: 'Contact',
-        event_action: 'Submit',
-        event_label: 'Contact Section Form',
-      });
-
-      sendGclidWebhook('contact_form_submit');
-
-      try {
-        const response = await fetch('/api/contact', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ name, phone, email, message }),
-        });
-
-        if (response.ok) {
-          if ((window as any).gtag) {
-            (window as any).gtag('event', 'conversion', {
-              send_to: 'AW-16894364517/OQZvCMXV0foZEOqP7vY9',
-            });
-          }
-          showToast('Mensagem enviada!', 'Entraremos em contato em breve.');
-          form.reset();
-        } else {
-          const data = await response.json().catch(() => ({} as any));
-          showToast('Erro ao enviar', (data as any).error || 'Tente novamente mais tarde.', true);
-        }
-      } catch {
-        showToast('Erro ao enviar', 'Verifique sua conexão e tente novamente.', true);
-      } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = 'Enviar Mensagem';
-      }
-    });
-  })();
 </script>
