@@ -225,7 +225,7 @@ const services = [
   .section-spacing { padding-top: 4rem; padding-bottom: 4rem; }
   @media (min-width: 768px) { .section-spacing { padding-top: 5rem; padding-bottom: 5rem; } }
   @media (min-width: 1024px) { .section-spacing { padding-top: 6rem; padding-bottom: 6rem; } }
-  .section-spacing.pt-8 { padding-top: 2rem; } /* pt-8 sobrepõe o top do section-spacing */
+  .section-spacing.pt-8 { padding-top: calc(var(--header-height, 112px) + 1rem); } /* cabeçalho é fixo: a trilha começa abaixo dele (mesmo recuo de /sobre) */
 
   .heading-lg { font-size: 1.875rem; line-height: 2.25rem; font-weight: 600; }
   @media (min-width: 768px) { .heading-lg { font-size: 2.25rem; line-height: 2.5rem; } }

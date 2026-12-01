@@ -71,6 +71,12 @@ const t = isEn
 ---
 
 <Base {...rest} noindex={noindex} lang={lang}>
+  <Fragment slot="head">
+    {/* Peso 500 da Montserrat é o das etiquetas da abertura: sem preload ele chegava depois da 1ª pintura,
+        as etiquetas alargavam, quebravam em mais uma linha e o bloco saltava 40 px (CLS 0,06–0,09 no computador). */}
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/montserrat-500.woff2" />
+    <slot name="head" />
+  </Fragment>
   <!-- Header de LP: fixo, branco, sem navegação (LP é isolada) -->
   <Fragment slot="header">
     <header class="lp-hdr">

@@ -308,6 +308,7 @@ const schemas = [JSON.stringify(structuredData)];
   description="Especialista em Prótese e Implantodontia, 20+ anos em Ipanema. Nota 5,0 no Google, consultas de no mínimo 1 hora e atendimento particular. Agende pelo WhatsApp."
   canonical="https://dracarlachristoph.com/"
   schemas={schemas}
+  fabAfterHero
 >
   <Fragment slot="head">
     <!-- Hero image preload responsivo (LCP element) — mesmo bloco do generate-static-meta.cjs (Sprint 5) -->
@@ -343,7 +344,7 @@ const schemas = [JSON.stringify(structuredData)];
     <!-- html.js e html.fonts-ready são marcados no <head> pelo SiteLayout (Movimento Silencioso) -->
 
     <!-- ═══ 1. HERO full-bleed (Hero.tsx) ═══ -->
-    <section id="início" class="hero-fb">
+    <section id="início" class="hero-fb" data-fab-hide>
       <picture class="hero-fb-photo">
         <source media="(max-width: 767px)" type="image/avif" srcset="/lovable-uploads/hero-fb-m-480.avif 480w, /lovable-uploads/hero-fb-m-768.avif 768w" sizes="100vw" />
         <source media="(max-width: 767px)" type="image/webp" srcset="/lovable-uploads/hero-fb-m-480.webp 480w, /lovable-uploads/hero-fb-m-768.webp 768w" sizes="100vw" />
@@ -405,7 +406,7 @@ const schemas = [JSON.stringify(structuredData)];
     </section>
 
     <!-- ═══ 2. STATS BAR (HomepageStatsBar.tsx) ═══ -->
-    <section class="stats-bar" aria-label="Estatísticas da clínica">
+    <section class="stats-bar" aria-label="Estatísticas da clínica" data-fab-hide>
       <div class="container-c stats-inner">
         <div class="stats-grid">
           <div class="stat-item">
@@ -1646,6 +1647,14 @@ const schemas = [JSON.stringify(structuredData)];
     padding: 1.5rem;
   }
   .contact-form > div + div { margin-top: 1rem; }
+  /* No computador o mapa sai da coluna da direita e ocupa a largura toda embaixo: as duas colunas
+     (formulário | informações) ficam com altura parecida e some o vão que sobrava sob o formulário. */
+  @media (min-width: 768px) {
+    .contact-grid { align-items: start; row-gap: 2.5rem; }
+    .contact-info { display: contents; }
+    .contact-grid .contact-info > div + div { grid-column: 1 / -1; margin-top: 0; }
+    .contact-grid .ci-map { aspect-ratio: auto; height: 340px; }
+  }
   .cf-row2 { display: grid; grid-template-columns: 1fr; gap: 1rem; }
   @media (min-width: 768px) { .cf-row2 { grid-template-columns: repeat(2, 1fr); } }
   .contact-form label {

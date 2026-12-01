@@ -31,9 +31,11 @@ interface Props {
   schemas?: string[]; // JSON-LD já serializado
   noindex?: boolean;
   lang?: 'pt-BR' | 'en';
+  /** Botão flutuante do WhatsApp só aparece depois dos trechos marcados com data-fab-hide. */
+  fabAfterHero?: boolean;
 }
 
-const { lang = 'pt-BR', ...rest } = Astro.props;
+const { lang = 'pt-BR', fabAfterHero = false, ...rest } = Astro.props;
 const isEn = lang === 'en';
 
 // ── hreflang automático (pares PT↔EN reais; só páginas que EXISTEM dos dois lados) ──
@@ -132,7 +134,7 @@ const waFloatHref = `https://wa.me/5521993304045?text=${encodeURIComponent(waMsg
   </script>
 
   <a
-    class="js-wa-cta site-float-wa"
+    class:list={["js-wa-cta", "site-float-wa", { "fab-off": fabAfterHero }]}
     data-label="floating_whatsapp_button"
     href={waFloatHref}
     target="_blank"
@@ -146,6 +148,27 @@ const waFloatHref = `https://wa.me/5521993304045?text=${encodeURIComponent(waMsg
       <small class="fw-desktop">WhatsApp 24h</small>
     </span>
   </a>
+
+  {fabAfterHero && (
+    <Fragment>
+      {/* Botão flutuante só depois dos trechos marcados com data-fab-hide (abertura tem o próprio botão). */}
+      <script is:inline>
+        (function () {
+          var b = document.querySelector('.site-float-wa');
+          var z = document.querySelectorAll('[data-fab-hide]');
+          if (!b) return;
+          if (!z.length || !('IntersectionObserver' in window)) { b.classList.remove('fab-off'); return; }
+          var on = new Set();
+          var io = new IntersectionObserver(function (es) {
+            for (var i = 0; i < es.length; i++) { if (es[i].isIntersecting) on.add(es[i].target); else on.delete(es[i].target); }
+            b.classList.toggle('fab-off', on.size > 0);
+          }, { rootMargin: '-96px 0px 0px 0px' }); /* o que está sob o cabeçalho fixo não conta */
+          for (var i = 0; i < z.length; i++) io.observe(z[i]);
+        })();
+      </script>
+      <noscript><style>{'.site-float-wa.fab-off{opacity:1;visibility:visible;pointer-events:auto;transform:none}'}</style></noscript>
+    </Fragment>
+  )}
 
   <Fragment slot="footer">
     {isEn ? <EnSiteFooter /> : <SiteFooter />}
@@ -184,6 +207,8 @@ const waFloatHref = `https://wa.me/5521993304045?text=${encodeURIComponent(waMsg
     box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2), 0 4px 6px -4px rgba(0, 0, 0, 0.2);
     transition: transform 0.3s ease, box-shadow 0.3s ease;
   }
+  .site-float-wa.fab-off { opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(12px); }
+  .site-float-wa { transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease, visibility 0.3s; }
   .site-float-wa:hover {
     transform: scale(1.05);
     box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.25);
