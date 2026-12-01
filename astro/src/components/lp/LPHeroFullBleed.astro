@@ -189,6 +189,14 @@ const t = {
     .lpfb-nophoto .lpfb-copy { max-width: 640px; }
     .lpfb-photo { position: absolute; top: 72px; left: 0; right: 0; bottom: 0; }
     .lpfb-photo img { height: 100%; min-height: 0; max-height: none; object-position: 78% 18%; }
+    /* A variante 'acao' é só do celular, mas as regras dela (faixa de 28vh) têm
+       especificidade maior e venciam as de cima também no computador: a foto
+       ficava com 252 px de altura e o resto da abertura era um bloco bege
+       (Dor de dente, Dente quebrado, Emergência, Lentes resina ou porcelana,
+       EN Dental emergency). Corrigido em 30/11/2026. */
+    .lpfb-acao .lpfb-photo img { height: 100%; min-height: 0; max-height: none; }
+    /* :not(.lpfb-nophoto): a Ortodontia (sem foto) tem padding próprio acima. */
+    .lpfb-acao:not(.lpfb-nophoto) .lpfb-text { padding-top: 0; }
     .lpfb-scrim { display: block; position: absolute; top: 72px; left: 0; right: 0; bottom: 0; pointer-events: none; background: linear-gradient(90deg, rgba(250,247,242,.97) 0%, rgba(250,247,242,.88) 34%, rgba(250,247,242,.5) 54%, rgba(250,247,242,0) 72%); }
     .lpfb-text { position: relative; background: transparent; padding: 0; min-height: 86vh; display: flex; align-items: center; }
     .lpfb-inner { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
